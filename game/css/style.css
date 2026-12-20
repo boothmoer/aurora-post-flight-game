@@ -1,0 +1,79 @@
+/* AURORA POST — page shell. The game itself is drawn on one canvas so that
+   every screen (title, hangar, HUD, cockpit, debrief) renders identically
+   offline, with no web fonts and no network requests. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #123a5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 110%, #0a2e3a 0%, transparent 55%),
+    #030b18;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #dff6ff;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  display: block;
+  /* Keep the 16:9 frame, letterboxed by the page background. */
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: #06182e;
+  box-shadow:
+    0 0 0 1px rgba(110, 231, 255, 0.22),
+    0 24px 90px rgba(0, 0, 0, 0.65),
+    0 0 120px rgba(45, 212, 191, 0.12);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game:focus {
+  outline: 2px solid rgba(110, 231, 255, 0.65);
+  outline-offset: 2px;
+}
+
+#fallback {
+  position: absolute;
+  max-width: 520px;
+  padding: 28px 34px;
+  border: 1px solid rgba(110, 231, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(4, 18, 36, 0.92);
+  text-align: center;
+}
+
+#fallback h1 {
+  margin: 0 0 10px;
+  letter-spacing: 0.28em;
+  font-size: 26px;
+  color: #a5f3fc;
+}
+
+#fallback p {
+  margin: 0;
+  color: #bfe9f7;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game {
+    box-shadow: 0 0 0 1px rgba(110, 231, 255, 0.22);
+  }
+}
